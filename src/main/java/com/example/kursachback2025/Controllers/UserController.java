@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.MissingResourceException;
 
 @RestController
-@CrossOrigin(origins = "https://localhost:8000")
+@CrossOrigin(origins = "http://localhost:8000")
 @RequestMapping("/")
 public class UserController {
 

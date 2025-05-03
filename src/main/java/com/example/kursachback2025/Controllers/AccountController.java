@@ -4,6 +4,7 @@ package com.example.kursachback2025.Controllers;
 import com.example.kursachback2025.Models.Account;
 import com.example.kursachback2025.Repositories.AccountRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.ResourceAccessException;
@@ -14,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@CrossOrigin(origins = "https://localhost:8000")
+@CrossOrigin(origins ="http://localhost:8000")
 @RequestMapping("/")
 public class AccountController {
 
