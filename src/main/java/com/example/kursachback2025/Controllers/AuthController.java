@@ -35,7 +35,7 @@ public class AuthController {
 	private  AuthenticationManager authManager;
 
 	@PostMapping("/login")
-	public ResponseEntity<AuthResponse> login(@RequestBody AuthRequest authRequest)throws Exception{
+	public ResponseEntity<AuthResponse> login(@RequestBody AuthRequest authRequest){
 		System.out.println(authRequest);
 		Authentication auth = authManager.authenticate(
 				new UsernamePasswordAuthenticationToken(
@@ -59,9 +59,8 @@ public class AuthController {
 	}
 
 	@GetMapping("/me")
-	//Цыганский трюк с отсылкой ответного токена в качестве аргумента
 	public ResponseEntity<Account> getMe(@RequestHeader("Authorization") String token){
-		String username =jwtUtils.extractUsername(token);
+		String username = jwtUtils.extractUsername(token);
 		User user = (User)accountService.loadUserByUsername(username);
 		Account account=  accRep.findByUser(user).orElseThrow( ()->new ResourceAccessException("Account was not found!"));
 		return ResponseEntity.ok(account);

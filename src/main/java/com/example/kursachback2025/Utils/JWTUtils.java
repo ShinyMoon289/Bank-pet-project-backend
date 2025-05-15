@@ -51,7 +51,7 @@ public class JWTUtils {
 				.subject(userDetails.getUsername())
 				.issuedAt(new Date(System.currentTimeMillis()))
 				.expiration(new Date(System.currentTimeMillis() + jwtExpirationMs))
-				.signWith(getSignInKey(), SignatureAlgorithm.HS256)
+				.signWith(getSignInKey())
 				.compact();
 	}
 
@@ -71,14 +71,14 @@ public class JWTUtils {
 	private Claims extractAllClaims(String token) {
 		return Jwts
 				.parser()
-				.verifyWith((SecretKey) getSignInKey())
+				.verifyWith(getSignInKey())
 				.build()
 				.parseSignedClaims(token)
 				.getPayload();
 		//don't forget to use these methods as AI always gets you deprecated ones!!
 	}
 
-	private Key getSignInKey() {
+	private SecretKey getSignInKey() {
 		byte[] keyBytes = Decoders.BASE64.decode(jwtSecret);
 		return Keys.hmacShaKeyFor(keyBytes);
 	}

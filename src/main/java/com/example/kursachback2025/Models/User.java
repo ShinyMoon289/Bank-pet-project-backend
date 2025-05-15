@@ -1,8 +1,10 @@
 package com.example.kursachback2025.Models;
 
+import com.example.kursachback2025.Utils.UtilClasses.Roles;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Cascade;
+import org.hibernate.annotations.ColumnDefault;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -36,11 +38,11 @@ public class User implements Serializable,UserDetails {
 	@Column(name = "password_hash",nullable = false)
 	private String passwordHash;
 
+	@ColumnDefault("0")
 	@Column(name = "role",nullable = false)
-	private String role;
+	private Roles role;
 
-	@OneToOne(optional = false,mappedBy = "user")
-	private Account account;
+
 
 	@Override
 	public boolean isAccountNonExpired() {
@@ -64,7 +66,7 @@ public class User implements Serializable,UserDetails {
 
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
-		return List.of(new SimpleGrantedAuthority(role));
+		return List.of(new SimpleGrantedAuthority(role.toString()));
 	}
 
 	@Override
@@ -102,13 +104,6 @@ public class User implements Serializable,UserDetails {
 		this.passwordHash = passwordHash;
 	}
 
-	public String getRole() {
-		return this.role;
-	}
-
-	public void setRole(String role) {
-		this.role = role;
-	}
 
 
 }

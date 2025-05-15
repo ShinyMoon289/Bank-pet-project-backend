@@ -4,8 +4,10 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.lang.NonNull;
+import org.springframework.lang.NonNullApi;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -30,27 +32,27 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
 	@Override
 	protected void doFilterInternal
-			(@NonNull HttpServletRequest request,
-			 @NonNull HttpServletResponse response,
-			 @NonNull FilterChain filterChain)
+			( @NonNull HttpServletRequest request,
+			  @NonNull HttpServletResponse response,
+			   @NonNull FilterChain filterChain)
 			throws ServletException, IOException
 	{
 
-		final String authHeader = request.getHeader("Authorization");
-		final String jwt;
-		final String userName;
-		if(authHeader==null|| !authHeader.startsWith("Bearer ")){
+		String authHeader = request.getHeader("Authorization");
+		System.out.println(authHeader);
+		String userName;
+		if(authHeader==null){
 			filterChain.doFilter(request,response);
 			return;
 		}
 
-		jwt = authHeader.substring(7);
-		userName= jwtUtils.extractUsername(jwt);
+
+		userName= jwtUtils.extractUsername(authHeader);
 
 		if(userName!=null && SecurityContextHolder.getContext().getAuthentication()==null){
 
 			UserDetails userDetails=this.userDetailsService.loadUserByUsername(userName);
-			if(jwtUtils.isTokenValid(jwt, userDetails)){
+			if(jwtUtils.isTokenValid(authHeader, userDetails)){
 				UsernamePasswordAuthenticationToken authToken =
 						new UsernamePasswordAuthenticationToken(
 								userDetails,null,userDetails.getAuthorities()
@@ -64,10 +66,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 	}
 
 	private String getJwtFromRequest(HttpServletRequest request){
-		String header = request.getHeader("Authentication");
-		if(header!=null && header.startsWith("Bearer ")){
-			return header.substring(7);
-		}
-		return null;
+		return request.getHeader("Authentication");
 	}
 }
