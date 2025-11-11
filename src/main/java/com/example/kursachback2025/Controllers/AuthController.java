@@ -51,8 +51,6 @@ public class AuthController {
 
 	@PostMapping("/register")
 	public ResponseEntity<AuthResponse> register(@RequestBody RegisterRequest request) {
-
-
 		Account account = accountService.createAccount(request);
 		String jwtToken = jwtUtils.generateToken(account.getUser());
 		return ResponseEntity.ok(new AuthResponse(jwtToken));

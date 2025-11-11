@@ -20,7 +20,7 @@ import java.util.List;
 @AllArgsConstructor
 @Entity
 @Table(name = "user")
-public class User implements Serializable,UserDetails {
+public class User implements UserDetails {
 
 
 	@Id

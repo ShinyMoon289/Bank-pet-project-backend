@@ -39,7 +39,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 	{
 
 		String authHeader = request.getHeader("Authorization");
-		System.out.println(authHeader);
 		String userName;
 		if(authHeader==null){
 			filterChain.doFilter(request,response);
